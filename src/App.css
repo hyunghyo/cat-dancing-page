@@ -1,0 +1,204 @@
+/* ===== Layout ===== */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #f5576c 100%);
+  background-size: 300% 300%;
+  animation: bgPulse 8s ease infinite;
+}
+
+.site-header {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  color: white;
+}
+
+.site-header h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  letter-spacing: -0.5px;
+}
+
+.site-header p {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.2rem;
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+}
+
+/* ===== Stage ===== */
+.cat-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  height: 340px;
+}
+
+.cat-sway {
+  position: absolute;
+  bottom: 20px;
+}
+
+.cat-dance {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cat-image {
+  width: 200px;
+  height: 240px;
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,0.25));
+}
+
+.stage-shadow {
+  position: absolute;
+  bottom: 4px;
+  width: 120px;
+  height: 18px;
+  background: rgba(0,0,0,0.18);
+  border-radius: 50%;
+  filter: blur(6px);
+  animation: pulse 0.8s ease-in-out infinite;
+}
+
+/* ===== Music Notes ===== */
+.music-note {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+}
+
+/* ===== Controls ===== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 20px;
+  padding: 1.5rem 2.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.btn-toggle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.7rem 2.4rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  letter-spacing: 0.5px;
+}
+
+.btn-toggle.playing {
+  background: linear-gradient(135deg, #f5576c, #f093fb);
+  color: white;
+  box-shadow: 0 4px 18px rgba(245,87,108,0.45);
+}
+
+.btn-toggle.paused {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+  color: white;
+  box-shadow: 0 4px 18px rgba(67,233,123,0.45);
+}
+
+.btn-toggle:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.btn-toggle:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.btn-toggle:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+/* ===== Speed Control ===== */
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: white;
+  font-weight: 600;
+}
+
+.speed-control label {
+  font-size: 0.95rem;
+  min-width: 28px;
+}
+
+.speed-control input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.4);
+  outline: none;
+  cursor: pointer;
+}
+
+.speed-control input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.speed-control input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.speed-label {
+  font-size: 0.9rem;
+  min-width: 32px;
+  text-align: right;
+  opacity: 0.9;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .site-header h1 { font-size: 2rem; }
+  .cat-stage { width: 260px; height: 280px; }
+  .cat-image { width: 160px; height: 192px; }
+  .controls { padding: 1.2rem 1.8rem; }
+  .speed-control input[type='range'] { width: 110px; }
+}
+
+@media (min-width: 768px) {
+  .site-header h1 { font-size: 3.4rem; }
+  .cat-stage { width: 380px; height: 400px; }
+  .cat-image { width: 240px; height: 288px; }
+  .controls { flex-direction: row; padding: 1.2rem 2rem; }
+}
